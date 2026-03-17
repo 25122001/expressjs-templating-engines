@@ -1,0 +1,21 @@
+
+extends layouts/main.pug
+
+//- NOTE : In pug => the tag <>, closing tag</>, element closing does not needs ....
+//- From the views > layouts folder >  main.pug  ====>   the data is imported .
+
+block styles
+    link(href="css/about.css" rel="stylesheet")
+
+block content
+    section(id="page")
+        div(class="container px-4")
+            div(class="row gx-4 justify-content-center")
+                div(class="col-lg-8")
+                    h2 My name is SANTHOSH. I will teach you the following courses
+                    if courses.length > 0
+                        ul 
+                            each course in courses
+                                li #{course}
+                    else 
+                        p(class="lead") No courses available
